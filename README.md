@@ -8,11 +8,11 @@
 
 <br/>
 
-[![Stars](https://img.shields.io/github/stars/Venkatreddy71/odoo-hackathon?style=for-the-badge&logo=github&color=f9a825&logoColor=white)](https://github.com/Venkatreddy71/odoo-hackathon)
-[![Forks](https://img.shields.io/github/forks/Venkatreddy71/odoo-hackathon?style=for-the-badge&logo=git&color=4fc3f7&logoColor=white)](https://github.com/Venkatreddy71/odoo-hackathon/fork)
-[![Issues](https://img.shields.io/github/issues/Venkatreddy71/odoo-hackathon?style=for-the-badge&logo=target&color=ef5350&logoColor=white)](https://github.com/Venkatreddy71/odoo-hackathon/issues)
+[![Stars](https://img.shields.io/github/stars/Venkatreddy71/Peoplepay360?style=for-the-badge&logo=github&color=f9a825&logoColor=white)](https://github.com/Venkatreddy71/Peoplepay360)
+[![Forks](https://img.shields.io/github/forks/Venkatreddy71/Peoplepay360?style=for-the-badge&logo=git&color=4fc3f7&logoColor=white)](https://github.com/Venkatreddy71/Peoplepay360/fork)
+[![Issues](https://img.shields.io/github/issues/Venkatreddy71/Peoplepay360?style=for-the-badge&logo=target&color=ef5350&logoColor=white)](https://github.com/Venkatreddy71/Peoplepay360/issues)
 [![License](https://img.shields.io/badge/License-MIT-brightgreen?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
-[![Hackathon](https://img.shields.io/badge/🏆_Hackathon-2026_Edition-blueviolet?style=for-the-badge)](https://github.com/Venkatreddy71/odoo-hackathon)
+[![Hackathon](https://img.shields.io/badge/🏆_Hackathon-2026_Edition-blueviolet?style=for-the-badge)](https://github.com/Venkatreddy71/Peoplepay360)
 
 <br/>
 
@@ -584,7 +584,7 @@ cd client && npm run dev
 ## <img src="https://img.shields.io/badge/-Project%20Structure-9c27b0?style=for-the-badge" /> 📁
 
 ```
-odoo-hackathon/
+Peoplepay360/
 ├── 📂 client/                     # React 18 Frontend (Vite)
 │   ├── 📂 src/
 │   │   ├── 📂 components/
@@ -641,8 +641,8 @@ odoo-hackathon/
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:667eea,50:764ba2,100:f093fb&height=150&section=footer&text=Built%20with%20%E2%9D%A4%EF%B8%8F%20for%20PeoplePay360&fontSize=24&fontColor=ffffff&animation=fadeIn&fontAlignY=65" width="100%"/>
 
-[![Made with Love](https://img.shields.io/badge/Made_with-❤️-ff1744?style=for-the-badge)](https://github.com/Venkatreddy71/odoo-hackathon)
-[![Hackathon](https://img.shields.io/badge/2026-Hackathon_Edition-blueviolet?style=for-the-badge&logo=trophy&logoColor=white)](https://github.com/Venkatreddy71/odoo-hackathon)
+[![Made with Love](https://img.shields.io/badge/Made_with-❤️-ff1744?style=for-the-badge)](https://github.com/Venkatreddy71/Peoplepay360)
+[![Hackathon](https://img.shields.io/badge/2026-Hackathon_Edition-blueviolet?style=for-the-badge&logo=trophy&logoColor=white)](https://github.com/Venkatreddy71/Peoplepay360)
 
 <p><i>Engineered with precision for PeoplePay360 — 2026 Hackathon Edition</i></p>
 
