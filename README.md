@@ -506,8 +506,8 @@ flowchart LR
 
 ```bash
 # Clone the repository
-git clone https://github.com/Venkatreddy71/odoo-hackathon.git
-cd odoo-hackathon
+git clone https://github.com/Venkatreddy71/Peoplepay360.git
+cd Peoplepay360
 
 # Install server dependencies
 cd server && npm install
