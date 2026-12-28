@@ -11,11 +11,19 @@ build/
 
 # Environment files
 .env
+.env.*
+!.env.example
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
 *.env
+*.pem
+*.key
+
+# Uploads
+uploads/
+server/uploads/
 
 # Logs and coverage
 logs

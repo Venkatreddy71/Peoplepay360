@@ -11,7 +11,7 @@
 [![Stars](https://img.shields.io/github/stars/Venkatreddy71/Peoplepay360?style=for-the-badge&logo=github&color=f9a825&logoColor=white)](https://github.com/Venkatreddy71/Peoplepay360)
 [![Forks](https://img.shields.io/github/forks/Venkatreddy71/Peoplepay360?style=for-the-badge&logo=git&color=4fc3f7&logoColor=white)](https://github.com/Venkatreddy71/Peoplepay360/fork)
 [![Issues](https://img.shields.io/github/issues/Venkatreddy71/Peoplepay360?style=for-the-badge&logo=target&color=ef5350&logoColor=white)](https://github.com/Venkatreddy71/Peoplepay360/issues)
-[![License](https://img.shields.io/badge/License-MIT-brightgreen?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
+![License](https://img.shields.io/badge/License-ISC-brightgreen?style=for-the-badge&logo=opensourceinitiative&logoColor=white)
 [![Hackathon](https://img.shields.io/badge/🏆_Hackathon-2026_Edition-blueviolet?style=for-the-badge)](https://github.com/Venkatreddy71/Peoplepay360)
 
 <br/>
@@ -306,7 +306,7 @@ graph TB
 
     subgraph DATA["💾 DATA LAYER — MongoDB + Mongoose"]
         direction TB
-        MODELS["📋 Schema Models\n10+ Collections"]
+        MODELS["📋 Schema Models\n17 Mongoose Collections"]
         AGG["⚡ Aggregation Pipelines\nKPI + Analytics Queries"]
     end
 
@@ -518,20 +518,21 @@ cd ../client && npm install
 
 ### 2️⃣ Environment Configuration
 
-Create a `.env` file in the `server/` directory:
+Copy `.env.example` to `.env` in the repository root (or `server/`) and configure strong secrets:
 
 ```env
 PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/peoplepay360
-JWT_SECRET=peoplepay360_super_secret_jwt_key_2026_hackathon
+MONGODB_URI=mongodb://127.0.0.1:27017/peoplepay360
+JWT_SECRET=replace_with_a_strong_random_jwt_secret
 JWT_EXPIRES_IN=7d
+CLIENT_URL=http://localhost:5173
 ```
 
 ### 3️⃣ Seed Demo Database
 
 ```bash
 cd server
-node server/services/seedService.js
+node services/seedService.js
 ```
 
 > 📦 Populates **50 employees**, **5 departments**, contracts, **5 paid monthly payruns** (Apr – Aug 2026), **250 payslips**, and demo accounts.
@@ -599,7 +600,7 @@ Peoplepay360/
 ├── 📂 server/                     # Express.js Backend
 │   ├── 📂 controllers/            # Business logic handlers
 │   ├── 📂 middleware/              # Auth & role-based guards
-│   ├── 📂 models/                 # Mongoose schemas (10+ models)
+│   ├── 📂 models/                 # Mongoose schemas (17 models)
 │   ├── 📂 routes/                 # RESTful API route definitions
 │   ├── 📂 services/               # PDF generator, seed service
 │   └── 📜 server.js               # Entry point
@@ -624,7 +625,7 @@ Peoplepay360/
 | Test | Status | Details |
 |:---|:---:|:---|
 | 🏗️ Client Build | ![Pass](https://img.shields.io/badge/-PASSED-2e7d32?style=flat-square) | Production build via `npm run build` — 0 compilation errors |
-| 🔬 Backend Tests | ![Pass](https://img.shields.io/badge/-2/2_PASSED-2e7d32?style=flat-square) | Core API & payroll engine tests via `npx jest --forceExit` |
+| 🔬 Backend Tests | ![Pass](https://img.shields.io/badge/-2/2_Integration_Tests-2e7d32?style=flat-square) | Core API & payroll engine tests (`cd server && npm test`, requires seeded MongoDB) |
 | 🔢 Math Audit | ![Pass](https://img.shields.io/badge/-250_Payslips_Verified-2e7d32?style=flat-square) | 0 calculation discrepancies across EPF, Gratuity, Basic & Allowances |
 
 </div>
