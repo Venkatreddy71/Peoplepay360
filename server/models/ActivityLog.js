@@ -17,6 +17,7 @@ const activityLogSchema = new mongoose.Schema(
         'PAYRUN_VALIDATED',
         'PAYRUN_PAID',
         'PAYSLIPS_DISPATCHED',
+        'USER_CREATED_AND_MAILED',
       ],
     },
     description: {

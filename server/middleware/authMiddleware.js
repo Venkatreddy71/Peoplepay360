@@ -15,7 +15,11 @@ const protect = async (req, res, next) => {
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'peoplepay360_super_secret_jwt_key_2026_hackathon');
+    const jwtSecret = process.env.JWT_SECRET;
+    if (!jwtSecret) {
+      return res.status(500).json({ success: false, message: 'Server authentication is not configured' });
+    }
+    const decoded = jwt.verify(token, jwtSecret);
     req.user = await User.findById(decoded.id).populate('employee');
 
     if (!req.user || req.user.status !== 'ACTIVE') {
