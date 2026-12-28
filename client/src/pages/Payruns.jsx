@@ -5,11 +5,6 @@ import { PlayCircle, Plus, Eye, IndianRupee, Calendar } from 'lucide-react';
 
 export default function Payruns() {
   const [payruns, setPayruns] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchPayruns();
-  }, []);
 
   const fetchPayruns = async () => {
     try {
@@ -19,10 +14,12 @@ export default function Payruns() {
       }
     } catch (err) {
       console.error(err);
-    } finally {
-      setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchPayruns();
+  }, []);
 
   return (
     <div className="space-y-6">

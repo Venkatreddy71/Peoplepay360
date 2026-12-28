@@ -5,12 +5,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 
 export default function AttendanceAnalytics() {
   const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchAnalytics();
-  }, [data]);
-  
   const fetchAnalytics = async () => {
     try {
       const res = await API.get('/dashboard/summary');
@@ -19,10 +14,12 @@ export default function AttendanceAnalytics() {
       }
     } catch (err) {
       console.error(err);
-    } finally {
-      setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchAnalytics();
+  }, []);
 
   const { kpi, attendanceOverview = [] } = data || {};
 

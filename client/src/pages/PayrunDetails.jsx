@@ -27,11 +27,7 @@ export default function PayrunDetails() {
   const [actionLoading, setActionLoading] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
 
-  useEffect(() => {
-    fetchPayrun();
-  }, [id]);
-
-  const fetchPayrun = async () => {
+  const fetchPayrun = React.useCallback(async () => {
     try {
       const res = await API.get(`/payruns/${id}`);
       if (res.data.success) {
@@ -42,7 +38,11 @@ export default function PayrunDetails() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [id]);
+
+  useEffect(() => {
+    fetchPayrun();
+  }, [fetchPayrun]);
 
   const handleCompute = async () => {
     setActionLoading(true);

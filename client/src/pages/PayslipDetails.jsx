@@ -7,12 +7,9 @@ export default function PayslipDetails() {
   const { id } = useParams();
   const [payslip, setPayslip] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [downloading, setDownloading] = useState(false);
 
-  useEffect(() => {
-    fetchPayslip();
-  }, [id]);
-
-  const fetchPayslip = async () => {
+  const fetchPayslip = React.useCallback(async () => {
     try {
       const res = await API.get(`/payslips/${id}`);
       if (res.data.success) {
@@ -23,9 +20,11 @@ export default function PayslipDetails() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [id]);
 
-  const [downloading, setDownloading] = useState(false);
+  useEffect(() => {
+    fetchPayslip();
+  }, [fetchPayslip]);
 
   const handleDownloadPDF = async () => {
     setDownloading(true);
@@ -75,9 +74,10 @@ export default function PayslipDetails() {
           </div>
           <button
             onClick={handleDownloadPDF}
-            className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs transition shadow-lg shadow-indigo-600/30"
+            disabled={downloading}
+            className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-bold rounded-xl text-xs transition shadow-lg shadow-indigo-600/30"
           >
-            <Download className="w-4 h-4" /> DOWNLOAD PDF PAYSLIP
+            <Download className="w-4 h-4" /> {downloading ? 'DOWNLOADING...' : 'DOWNLOAD PDF PAYSLIP'}
           </button>
         </div>
 

@@ -9,10 +9,6 @@ export default function EmailOutbox() {
   const [emails, setEmails] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchOutbox();
-  }, []);
-
   const fetchOutbox = async () => {
     setLoading(true);
     try {
@@ -26,6 +22,10 @@ export default function EmailOutbox() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchOutbox();
+  }, []);
 
   const handleDispatchSingle = async (id) => {
     try {

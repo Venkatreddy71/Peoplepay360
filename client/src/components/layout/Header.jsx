@@ -13,6 +13,17 @@ export default function Header() {
 
   const hasEmployeeProfile = Boolean(user?.employee);
 
+  const fetchAttendanceStatus = async () => {
+    try {
+      const res = await API.get('/attendance/status');
+      if (res.data.success) {
+        setAttendanceStatus(res.data);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
   useEffect(() => {
     if (hasEmployeeProfile) {
       fetchAttendanceStatus();
@@ -39,17 +50,6 @@ export default function Header() {
     }
     return () => clearInterval(timer);
   }, [attendanceStatus]);
-
-  const fetchAttendanceStatus = async () => {
-    try {
-      const res = await API.get('/attendance/status');
-      if (res.data.success) {
-        setAttendanceStatus(res.data);
-      }
-    } catch (err) {
-      console.error(err);
-    }
-  };
 
   const handleCheckIn = async () => {
     setLoading(true);

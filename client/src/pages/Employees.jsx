@@ -58,15 +58,7 @@ export default function Employees() {
     ifscCode: '',
   });
 
-  useEffect(() => {
-    fetchMeta();
-  }, []);
-
-  useEffect(() => {
-    fetchEmployees();
-  }, [search, selectedDept, selectedStatus, selectedType, missingBankFilter, sortBy]);
-
-  const fetchEmployees = async () => {
+  const fetchEmployees = React.useCallback(async () => {
     setLoading(true);
     try {
       const params = new URLSearchParams();
@@ -89,7 +81,7 @@ export default function Employees() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [search, selectedDept, selectedStatus, selectedType, missingBankFilter, sortBy]);
 
   const fetchMeta = async () => {
     try {
@@ -101,6 +93,14 @@ export default function Employees() {
       console.error(err);
     }
   };
+
+  useEffect(() => {
+    fetchMeta();
+  }, []);
+
+  useEffect(() => {
+    fetchEmployees();
+  }, [fetchEmployees]);
 
   const handleCreate = async (e) => {
     e.preventDefault();

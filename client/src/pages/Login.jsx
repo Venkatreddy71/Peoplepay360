@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import { Calculator, Lock, Mail, ArrowRight, ShieldCheck, Eye, EyeOff, User, UserPlus, LogIn } from 'lucide-react';
+import { Calculator, Lock, Mail, ArrowRight, ShieldCheck, Eye, EyeOff } from 'lucide-react';
 
 export default function Login() {
   // Form State
@@ -28,6 +28,8 @@ export default function Login() {
       setLoading(false);
     }
   };
+
+  const showDemoLogins = import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO_LOGIN === 'true';
 
   const setDemoCredentials = (roleEmail, rolePass) => {
     setEmail(roleEmail);
@@ -123,15 +125,16 @@ export default function Login() {
           </div>
 
 
-          {/* Quick Demo Credentials Assistant */}
+          {/* Quick Demo Role Selector (dev / opt-in demo mode only, no embedded passwords) */}
+          {showDemoLogins && (
           <div className="pt-4 border-t border-slate-800">
             <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-indigo-400" /> Quick Demo Role Logins
+              <ShieldCheck className="w-4 h-4 text-indigo-400" /> Quick Demo Role Emails
             </p>
             <div className="grid grid-cols-2 gap-2 text-xs">
               <button
                 type="button"
-                onClick={() => setDemoCredentials('admin@peoplepay360.com', 'admin123')}
+                onClick={() => setDemoCredentials('admin@peoplepay360.com', import.meta.env.VITE_DEMO_ADMIN_PASSWORD || '')}
                 className="p-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 text-left transition"
               >
                 <div className="font-semibold text-indigo-400">Admin</div>
@@ -139,7 +142,7 @@ export default function Login() {
               </button>
               <button
                 type="button"
-                onClick={() => setDemoCredentials('hr@peoplepay360.com', 'hr123')}
+                onClick={() => setDemoCredentials('hr@peoplepay360.com', import.meta.env.VITE_DEMO_HR_PASSWORD || '')}
                 className="p-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 text-left transition"
               >
                 <div className="font-semibold text-emerald-400">HR Manager</div>
@@ -147,7 +150,7 @@ export default function Login() {
               </button>
               <button
                 type="button"
-                onClick={() => setDemoCredentials('payroll@peoplepay360.com', 'payroll123')}
+                onClick={() => setDemoCredentials('payroll@peoplepay360.com', import.meta.env.VITE_DEMO_PAYROLL_PASSWORD || '')}
                 className="p-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 text-left transition"
               >
                 <div className="font-semibold text-amber-400">Payroll User</div>
@@ -155,7 +158,7 @@ export default function Login() {
               </button>
               <button
                 type="button"
-                onClick={() => setDemoCredentials('arav@peoplepay360.com', 'employee123')}
+                onClick={() => setDemoCredentials('arav@peoplepay360.com', import.meta.env.VITE_DEMO_EMPLOYEE_PASSWORD || '')}
                 className="p-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 text-left transition"
               >
                 <div className="font-semibold text-purple-400">Arav (Employee)</div>
@@ -163,6 +166,7 @@ export default function Login() {
               </button>
             </div>
           </div>
+          )}
         </div>
       </div>
     </div>

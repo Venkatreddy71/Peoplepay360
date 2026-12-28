@@ -23,10 +23,6 @@ export default function CreatePayrunWizard() {
   const [previewList, setPreviewList] = useState([]);
   const [selectedEmployees, setSelectedEmployees] = useState([]);
 
-  useEffect(() => {
-    fetchStructures();
-  }, []);
-
   const fetchStructures = async () => {
     try {
       const res = await API.get('/payroll/structures');
@@ -40,6 +36,10 @@ export default function CreatePayrunWizard() {
       console.error(err);
     }
   };
+
+  useEffect(() => {
+    fetchStructures();
+  }, []);
 
   // STEP 1 ACTION: CLICK CONTINUE (DOES NOT CREATE PAYRUN IN DB!)
   const handleStep1Submit = async (e) => {

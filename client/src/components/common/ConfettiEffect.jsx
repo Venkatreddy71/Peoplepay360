@@ -1,23 +1,23 @@
 import React, { useEffect, useState } from 'react';
 
+const CONFETTI_COLORS = ['#6366f1', '#a855f7', '#ec4899', '#10b981', '#f59e0b', '#3b82f6'];
+
+function generateParticles() {
+  return Array.from({ length: 50 }).map((_, i) => ({
+    id: i,
+    x: Math.random() * 100,
+    delay: Math.random() * 0.5,
+    size: Math.random() * 8 + 6,
+    color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+    rotate: Math.random() * 360,
+    speed: Math.random() * 2 + 2,
+  }));
+}
+
 export default function ConfettiEffect({ duration = 4000, onComplete }) {
-  const [particles, setParticles] = useState([]);
+  const [particles] = useState(generateParticles);
 
   useEffect(() => {
-    const colors = ['#6366f1', '#a855f7', '#ec4899', '#10b981', '#f59e0b', '#3b82f6'];
-    const pCount = 50;
-    const generated = Array.from({ length: pCount }).map((_, i) => ({
-      id: i,
-      x: Math.random() * 100, // percentage horizontal
-      delay: Math.random() * 0.5,
-      size: Math.random() * 8 + 6,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      rotate: Math.random() * 360,
-      speed: Math.random() * 2 + 2,
-    }));
-
-    setParticles(generated);
-
     const timer = setTimeout(() => {
       if (onComplete) onComplete();
     }, duration);

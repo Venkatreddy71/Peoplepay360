@@ -6,7 +6,6 @@ import { Sliders, Plus, Code, Layers, Percent, DollarSign } from 'lucide-react';
 export default function SalaryRules() {
   const { addToast } = useToast();
   const [rules, setRules] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
 
   const [formData, setFormData] = useState({
@@ -21,10 +20,6 @@ export default function SalaryRules() {
     formula: '',
   });
 
-  useEffect(() => {
-    fetchRules();
-  }, []);
-
   const fetchRules = async () => {
     try {
       const res = await API.get('/payroll/rules');
@@ -33,10 +28,12 @@ export default function SalaryRules() {
       }
     } catch (err) {
       console.error(err);
-    } finally {
-      setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchRules();
+  }, []);
 
   const handleCreate = async (e) => {
     e.preventDefault();

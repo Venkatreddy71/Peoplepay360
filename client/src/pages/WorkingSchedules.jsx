@@ -29,10 +29,6 @@ export default function WorkingSchedules() {
 
   const canManage = ['ADMIN', 'HR_MANAGER', 'HR_PAYROLL_MANAGER'].includes(user?.role);
 
-  useEffect(() => {
-    fetchSchedules();
-  }, []);
-
   const fetchSchedules = async () => {
     setLoading(true);
     try {
@@ -46,6 +42,10 @@ export default function WorkingSchedules() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchSchedules();
+  }, []);
 
   // Helper to compute weekly hours dynamically on frontend preview
   const computeWeeklyHours = (daysList) => {
