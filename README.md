@@ -34,7 +34,7 @@
 [![React](https://img.shields.io/badge/React_18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![React Router](https://img.shields.io/badge/React_Router_v6-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)](https://reactrouter.com/)
+[![React Router](https://img.shields.io/badge/React_Router_v7-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)](https://reactrouter.com/)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://www.w3.org/Style/CSS/)
 [![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
@@ -292,7 +292,7 @@ graph TB
     subgraph CLIENT["🖥️ CLIENT — React 18 + Vite"]
         direction TB
         UI["🎨 UI Components\nGlassmorphism + Dark Mode"]
-        ROUTER["🔀 React Router v6\nProtectedRoute Guards"]
+        ROUTER["🔀 React Router v7\nProtectedRoute Guards"]
         CTX["🔗 Context API\nAuthContext + ToastContext"]
         CHARTS["📊 Recharts\nSVG Analytics"]
     end
@@ -337,7 +337,7 @@ graph TB
 | :---: | :--- | :--- |
 | ![React](https://img.shields.io/badge/-React_18-61DAFB?style=flat-square&logo=react&logoColor=black) | **Core Framework** | Single-Page Application with fast HMR via Vite |
 | ![CSS](https://img.shields.io/badge/-CSS3_+_Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) | **Styling & Theme** | Dark-mode enterprise palette with glassmorphism |
-| ![Router](https://img.shields.io/badge/-React_Router_v6-CA4245?style=flat-square&logo=reactrouter&logoColor=white) | **Routing** | Declarative routing with role-based `ProtectedRoute` guards |
+| ![Router](https://img.shields.io/badge/-React_Router_v7-CA4245?style=flat-square&logo=reactrouter&logoColor=white) | **Routing** | Declarative routing with role-based `ProtectedRoute` guards |
 | ![Context](https://img.shields.io/badge/-Context_API-61DAFB?style=flat-square&logo=react&logoColor=black) | **State Management** | Global `AuthContext` (JWT) and `ToastContext` |
 | ![Recharts](https://img.shields.io/badge/-Recharts-FF6384?style=flat-square&logo=chartdotjs&logoColor=white) | **Data Visualization** | Responsive SVG charts (Area, Bar, Pie) |
 | ![Lucide](https://img.shields.io/badge/-Lucide_React-F56565?style=flat-square&logo=feather&logoColor=white) | **Icons** | Modern vector icon system |
@@ -518,7 +518,7 @@ cd ../client && npm install
 
 ### 2️⃣ Environment Configuration
 
-Copy `.env.example` to `.env` in the repository root (or `server/`) and configure strong secrets:
+Copy `.env.example` into `server/.env` (or repository root `.env`) and configure strong secrets:
 
 ```env
 PORT=5000
@@ -526,7 +526,14 @@ MONGODB_URI=mongodb://127.0.0.1:27017/peoplepay360
 JWT_SECRET=replace_with_a_strong_random_jwt_secret
 JWT_EXPIRES_IN=7d
 CLIENT_URL=http://localhost:5173
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USER=
+SMTP_PASS=
+SMTP_FROM=no-reply@peoplepay360.local
 ```
+
+Optionally copy `client/.env.example` to `client/.env` and set `VITE_ENABLE_DEMO_LOGIN=true` to show quick-role email autofill buttons outside `npm run dev` (no demo passwords are embedded in client bundles).
 
 ### 3️⃣ Seed Demo Database
 
@@ -535,7 +542,7 @@ cd server
 node services/seedService.js
 ```
 
-> 📦 Populates **50 employees**, **5 departments**, contracts, **5 paid monthly payruns** (Apr – Aug 2026), **250 payslips**, and demo accounts.
+> 📦 Populates **50 synthetic demo employees**, **5 departments**, contracts, **5 paid monthly payruns** (Apr – Aug 2026), **250 sample payslips**, and seeded demo accounts. *Note: Payslip "Send Payslips" creates simulated `DISPATCHED` records in `EmailOutbox`; Nodemailer SMTP transport is wired to HR-provisioned credential emails (with redacted console fallback if SMTP vars are unset), and "Mark Paid" updates database status without external payment rails.*
 
 ### 4️⃣ Launch Application
 
@@ -624,11 +631,19 @@ Peoplepay360/
 
 | Test | Status | Details |
 |:---|:---:|:---|
-| 🏗️ Client Build | ![Pass](https://img.shields.io/badge/-PASSED-2e7d32?style=flat-square) | Production build via `npm run build` — 0 compilation errors |
-| 🔬 Backend Tests | ![Pass](https://img.shields.io/badge/-2/2_Integration_Tests-2e7d32?style=flat-square) | Core API & payroll engine tests (`cd server && npm test`, requires seeded MongoDB) |
-| 🔢 Math Audit | ![Pass](https://img.shields.io/badge/-250_Payslips_Verified-2e7d32?style=flat-square) | 0 calculation discrepancies across EPF, Gratuity, Basic & Allowances |
+| 🧹 Client ESLint | ![Pass](https://img.shields.io/badge/-PASSED-2e7d32?style=flat-square) | `cd client && npm run lint` — 0 errors, 0 warnings |
+| 🏗️ Client Build | ![Pass](https://img.shields.io/badge/-PASSED-2e7d32?style=flat-square) | Production build via `cd client && npm run build` |
+| 🔒 Auth & Payroll Tests | ![Pass](https://img.shields.io/badge/-7/7_Tests_Passing-2e7d32?style=flat-square) | `cd server && npm test` (`4/4` auth/RBAC unit tests + `3/3` isolated MongoDB workflow tests via `node --test`, Node `v24.14.0` compatible) |
+| 🛡️ Production Dependencies | ![Pass](https://img.shields.io/badge/-0_Prod_Vulns-2e7d32?style=flat-square) | `npm audit --omit=dev`: 0 vulnerabilities in client & server (`nodemon` has 2 moderate dev-only advisories) |
 
 </div>
+
+---
+
+## 👥 Contributors
+
+- **Venkat Marthala** ([Venkatreddy71](https://github.com/Venkatreddy71)) — Architecture, backend API, RBAC, payroll & RPN formula engines, PDF/email services, seed service, and test suite.
+- **Krishna Sahithi** ([krishnasahithisuraboina7](https://github.com/krishnasahithisuraboina7)) — Calendar UI views (`Attendance`, `Contracts`, `CreatePayrunWizard`, `Employees`, `TimeOff`) and documentation updates.
 
 <br/>
 
