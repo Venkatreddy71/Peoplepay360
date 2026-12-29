@@ -48,12 +48,58 @@ export default function Attendance() {
   const canEdit = ['ADMIN', 'HR_MANAGER', 'HR_PAYROLL_MANAGER', 'PAYROLL_USER'].includes(user?.role);
   const hasEmployeeProfile = Boolean(user?.employee);
 
+  const fetchAttendance = React.useCallback(async () => {
+    setLoading(true);
+    try {
+      const params = new URLSearchParams();
+      if (selectedDept) params.append('department', selectedDept);
+      if (selectedStatus) params.append('status', selectedStatus);
+      if (selectedDate) params.append('date', selectedDate);
+      if (search) params.append('search', search);
+
+      const res = await API.get(`/attendance?${params.toString()}`);
+      if (res.data.success) setAttendance(res.data.attendance || []);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  }, [selectedDept, selectedStatus, selectedDate, search]);
+
+  const fetchDepartments = async () => {
+    try {
+      const res = await API.get('/employees/departments');
+      if (res.data.success) setDepartments(res.data.departments || []);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const fetchStatus = React.useCallback(async () => {
+    if (!hasEmployeeProfile) return;
+    try {
+      const res = await API.get('/attendance/status');
+      if (res.data.success) setStatus(res.data);
+    } catch (err) {
+      console.error(err);
+    }
+  }, [hasEmployeeProfile]);
+
+  const fetchIssues = async () => {
+    try {
+      const res = await API.get('/attendance/issues');
+      if (res.data.success) setIssues(res.data.issues || []);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
   useEffect(() => {
     fetchAttendance();
     fetchStatus();
     fetchIssues();
     fetchDepartments();
-  }, [selectedDept, selectedStatus, selectedDate, search]);
+  }, [fetchAttendance, fetchStatus]);
 
   useEffect(() => {
     let timer;
@@ -72,52 +118,6 @@ export default function Attendance() {
     }
     return () => clearInterval(timer);
   }, [status]);
-
-  const fetchAttendance = async () => {
-    setLoading(true);
-    try {
-      const params = new URLSearchParams();
-      if (selectedDept) params.append('department', selectedDept);
-      if (selectedStatus) params.append('status', selectedStatus);
-      if (selectedDate) params.append('date', selectedDate);
-      if (search) params.append('search', search);
-
-      const res = await API.get(`/attendance?${params.toString()}`);
-      if (res.data.success) setAttendance(res.data.attendance || []);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const fetchDepartments = async () => {
-    try {
-      const res = await API.get('/employees/departments');
-      if (res.data.success) setDepartments(res.data.departments || []);
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
-  const fetchStatus = async () => {
-    if (!hasEmployeeProfile) return;
-    try {
-      const res = await API.get('/attendance/status');
-      if (res.data.success) setStatus(res.data);
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
-  const fetchIssues = async () => {
-    try {
-      const res = await API.get('/attendance/issues');
-      if (res.data.success) setIssues(res.data.issues || []);
-    } catch (err) {
-      console.error(err);
-    }
-  };
 
   const handleCheckIn = async () => {
     try {

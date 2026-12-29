@@ -28,6 +28,7 @@ const payrollAlertSchema = new mongoose.Schema(
         'CONTRACT_EXPIRING_SOON',
         'CALCULATION_ERROR',
         'UNVALIDATED_PAYROLL',
+        'MISSING_SALARY_STRUCTURE',
       ],
       required: true,
     },

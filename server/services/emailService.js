@@ -1,5 +1,14 @@
 const nodemailer = require('nodemailer');
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 /**
  * Email Service — Sends real emails via SMTP (Gmail / Any provider).
  * Falls back gracefully to console logging if SMTP credentials are not configured.
@@ -47,12 +56,12 @@ const sendEmail = async ({ to, subject, text, html }) => {
   const mailer = initTransporter();
 
   if (!mailer) {
-    // Fallback: Log to console when SMTP is not configured
+    // Fallback: Log metadata without leaking credentials when SMTP is not configured
     console.log('─'.repeat(60));
-    console.log('[EmailService] 📧 SIMULATED EMAIL DISPATCH');
+    console.log('[EmailService] 📧 SIMULATED EMAIL DISPATCH (SMTP not configured)');
     console.log(`  To:      ${to}`);
     console.log(`  Subject: ${subject}`);
-    console.log(`  Body:\n${text}`);
+    console.log('  Body:    [REDACTED in logs — configure SMTP_USER/SMTP_PASS to deliver]');
     console.log('─'.repeat(60));
     return { success: true, fallback: true };
   }
@@ -104,6 +113,12 @@ Best regards,
 PeoplePay360 HR Team
   `.trim();
 
+  const safeClientUrl = escapeHtml(process.env.CLIENT_URL || 'http://localhost:5173');
+  const safeName = employeeName ? ` <strong>${escapeHtml(employeeName)}</strong>` : '';
+  const safeWorkEmail = escapeHtml(workEmail);
+  const safePassword = escapeHtml(password);
+  const safeRole = escapeHtml(role);
+
   const html = `
 <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0f172a; border-radius: 16px; overflow: hidden; border: 1px solid #1e293b;">
   <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 32px 24px; text-align: center;">
@@ -111,26 +126,26 @@ PeoplePay360 HR Team
     <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0; font-size: 14px;">Welcome to the Team! 🎉</p>
   </div>
   <div style="padding: 32px 24px; color: #e2e8f0;">
-    <p style="font-size: 15px; margin: 0 0 20px;">Hello${employeeName ? ` <strong>${employeeName}</strong>` : ''},</p>
+    <p style="font-size: 15px; margin: 0 0 20px;">Hello${safeName},</p>
     <p style="font-size: 14px; margin: 0 0 24px; line-height: 1.6;">Your account has been provisioned by the HR team. Use the credentials below to access your employee portal.</p>
     
     <div style="background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin: 0 0 24px;">
       <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
         <tr>
           <td style="padding: 8px 0; color: #94a3b8; width: 120px;">🌐 Login URL</td>
-          <td style="padding: 8px 0;"><a href="${process.env.CLIENT_URL || 'http://localhost:5173'}" style="color: #818cf8; text-decoration: none; font-weight: 600;">${process.env.CLIENT_URL || 'http://localhost:5173'}</a></td>
+          <td style="padding: 8px 0;"><a href="${safeClientUrl}" style="color: #818cf8; text-decoration: none; font-weight: 600;">${safeClientUrl}</a></td>
         </tr>
         <tr>
           <td style="padding: 8px 0; color: #94a3b8;">📧 Email</td>
-          <td style="padding: 8px 0; color: #ffffff; font-weight: 600;">${workEmail}</td>
+          <td style="padding: 8px 0; color: #ffffff; font-weight: 600;">${safeWorkEmail}</td>
         </tr>
         <tr>
           <td style="padding: 8px 0; color: #94a3b8;">🔑 Password</td>
-          <td style="padding: 8px 0; color: #f59e0b; font-family: monospace; font-weight: 700; font-size: 16px; letter-spacing: 1px;">${password}</td>
+          <td style="padding: 8px 0; color: #f59e0b; font-family: monospace; font-weight: 700; font-size: 16px; letter-spacing: 1px;">${safePassword}</td>
         </tr>
         <tr>
           <td style="padding: 8px 0; color: #94a3b8;">🎭 Role</td>
-          <td style="padding: 8px 0; color: #a78bfa; font-weight: 600;">${role}</td>
+          <td style="padding: 8px 0; color: #a78bfa; font-weight: 600;">${safeRole}</td>
         </tr>
       </table>
     </div>

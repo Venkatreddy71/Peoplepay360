@@ -2,7 +2,11 @@ const errorHandler = (err, req, res, next) => {
   let error = { ...err };
   error.message = err.message;
 
-  console.error('[Error Stack]:', err);
+  if (process.env.NODE_ENV !== 'production') {
+    console.error('[Error Stack]:', err);
+  } else {
+    console.error('[Error]:', err.name, err.message);
+  }
 
   // Mongoose bad ObjectId
   if (err.name === 'CastError') {
@@ -23,9 +27,13 @@ const errorHandler = (err, req, res, next) => {
     return res.status(400).json({ success: false, message });
   }
 
-  res.status(error.statusCode || 500).json({
+  const statusCode = error.statusCode || 500;
+  res.status(statusCode).json({
     success: false,
-    message: error.message || 'Server Error',
+    message:
+      statusCode >= 500 && process.env.NODE_ENV === 'production'
+        ? 'Internal Server Error'
+        : error.message || 'Server Error',
   });
 };
 

@@ -9,7 +9,6 @@ export default function Contracts() {
   const [employees, setEmployees] = useState([]);
   const [structures, setStructures] = useState([]);
   const [schedules, setSchedules] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [conflictError, setConflictError] = useState(null);
 
@@ -25,11 +24,6 @@ export default function Contracts() {
     notes: '',
   });
 
-  useEffect(() => {
-    fetchContracts();
-    fetchMeta();
-  }, []);
-
   const fetchContracts = async () => {
     try {
       const res = await API.get('/contracts');
@@ -38,8 +32,6 @@ export default function Contracts() {
       }
     } catch (err) {
       console.error(err);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -64,6 +56,11 @@ export default function Contracts() {
       console.error(err);
     }
   };
+
+  useEffect(() => {
+    fetchContracts();
+    fetchMeta();
+  }, []);
 
   const handleCreate = async (e) => {
     e.preventDefault();

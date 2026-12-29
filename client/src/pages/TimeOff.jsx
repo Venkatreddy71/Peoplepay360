@@ -27,22 +27,7 @@ export default function TimeOff() {
     reason: '',
   });
 
-  useEffect(() => {
-    fetchTimeOffData();
-  }, []);
-
-  // Auto calculate number of days when start or end date changes
-  useEffect(() => {
-    if (formData.startDate && formData.endDate) {
-      const start = new Date(formData.startDate);
-      const end = new Date(formData.endDate);
-      const diffTime = end.getTime() - start.getTime();
-      const diffDays = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1);
-      setFormData((prev) => ({ ...prev, numberOfDays: diffDays }));
-    }
-  }, [formData.startDate, formData.endDate]);
-
-  const fetchTimeOffData = async () => {
+  const fetchTimeOffData = React.useCallback(async () => {
     setLoading(true);
     try {
       const allocRes = await API.get('/timeoff/allocations');
@@ -67,6 +52,16 @@ export default function TimeOff() {
     } finally {
       setLoading(false);
     }
+  }, [user]);
+
+  useEffect(() => {
+    fetchTimeOffData();
+  }, [fetchTimeOffData]);
+
+  const computeDays = (startDate, endDate) => {
+    if (!startDate || !endDate) return 1;
+    const diffTime = new Date(endDate).getTime() - new Date(startDate).getTime();
+    return Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1);
   };
 
   const handleCreateRequest = async (e) => {
@@ -402,7 +397,10 @@ export default function TimeOff() {
                     type="date"
                     required
                     value={formData.startDate}
-                    onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
+                    onChange={(e) => {
+                      const nextStart = e.target.value;
+                      setFormData((prev) => ({ ...prev, startDate: nextStart, numberOfDays: computeDays(nextStart, prev.endDate) }));
+                    }}
                     onClick={(e) => e.target.showPicker?.()}
                     className="w-full bg-slate-900 border border-slate-800 rounded-xl p-2 text-white font-mono cursor-pointer"
                   />
@@ -413,7 +411,10 @@ export default function TimeOff() {
                     type="date"
                     required
                     value={formData.endDate}
-                    onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
+                    onChange={(e) => {
+                      const nextEnd = e.target.value;
+                      setFormData((prev) => ({ ...prev, endDate: nextEnd, numberOfDays: computeDays(prev.startDate, nextEnd) }));
+                    }}
                     onClick={(e) => e.target.showPicker?.()}
                     className="w-full bg-slate-900 border border-slate-800 rounded-xl p-2 text-white font-mono cursor-pointer"
                   />

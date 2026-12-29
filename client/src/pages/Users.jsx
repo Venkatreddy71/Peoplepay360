@@ -7,7 +7,6 @@ export default function Users() {
   const { addToast } = useToast();
   const [users, setUsers] = useState([]);
   const [employees, setEmployees] = useState([]);
-  const [loading, setLoading] = useState(true);
 
   // Delete User Modal
   const [userToDelete, setUserToDelete] = useState(null);
@@ -38,19 +37,12 @@ export default function Users() {
     status: 'ACTIVE',
   });
 
-  useEffect(() => {
-    fetchUsers();
-    fetchEmployees();
-  }, []);
-
   const fetchUsers = async () => {
     try {
       const res = await API.get('/auth/users');
       if (res.data.success) setUsers(res.data.users);
     } catch (err) {
       console.error(err);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -62,6 +54,11 @@ export default function Users() {
       console.error(err);
     }
   };
+
+  useEffect(() => {
+    fetchUsers();
+    fetchEmployees();
+  }, []);
 
   const handleCreate = async (e) => {
     e.preventDefault();

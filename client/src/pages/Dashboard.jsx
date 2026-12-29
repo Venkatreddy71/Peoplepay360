@@ -41,7 +41,7 @@ import {
 } from 'recharts';
 
 export default function Dashboard() {
-  const { user } = useAuth();
+  useAuth();
   const navigate = useNavigate();
 
   // Filters State
@@ -52,14 +52,6 @@ export default function Dashboard() {
   const [data, setData] = useState(null);
   const [departmentsList, setDepartmentsList] = useState([]);
   const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchDepartments();
-  }, []);
-
-  useEffect(() => {
-    fetchDashboard();
-  }, [period, department, employeeType]);
 
   const fetchDepartments = async () => {
     try {
@@ -72,7 +64,7 @@ export default function Dashboard() {
     }
   };
 
-  const fetchDashboard = async () => {
+  const fetchDashboard = React.useCallback(async () => {
     setLoading(true);
     try {
       const params = new URLSearchParams();
@@ -89,7 +81,15 @@ export default function Dashboard() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [period, department, employeeType]);
+
+  useEffect(() => {
+    fetchDepartments();
+  }, []);
+
+  useEffect(() => {
+    fetchDashboard();
+  }, [fetchDashboard]);
 
   if (loading && !data) {
     return (
@@ -117,7 +117,6 @@ export default function Dashboard() {
     attendanceOverview,
     leaveUsage,
     alertsCounts,
-    recentAlerts,
     recentActivities,
     recentPayslips,
     allocations,

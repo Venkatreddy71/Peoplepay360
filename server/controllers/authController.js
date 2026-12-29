@@ -6,8 +6,15 @@ const { sendCredentialsEmail } = require('../services/emailService');
 const jwt = require('jsonwebtoken');
 
 
+const ALLOWED_ROLES = ['UNASSIGNED', 'ADMIN', 'HR_MANAGER', 'PAYROLL_USER', 'HR_PAYROLL_MANAGER', 'EMPLOYEE'];
+const ALLOWED_STATUSES = ['ACTIVE', 'INACTIVE', 'PENDING_APPROVAL'];
+
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET || 'peoplepay360_super_secret_jwt_key_2026_hackathon', {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error('JWT_SECRET environment variable is required');
+  }
+  return jwt.sign({ id }, secret, {
     expiresIn: process.env.JWT_EXPIRES_IN || '7d',
   });
 };
@@ -83,6 +90,14 @@ const createUser = async (req, res, next) => {
       return res.status(400).json({ success: false, message: 'Work email and password are required' });
     }
 
+    const assignedRole = role || 'EMPLOYEE';
+    if (!ALLOWED_ROLES.includes(assignedRole) || assignedRole === 'UNASSIGNED') {
+      return res.status(400).json({ success: false, message: 'Invalid role specified' });
+    }
+    if (assignedRole === 'ADMIN' && req.user?.role !== 'ADMIN') {
+      return res.status(403).json({ success: false, message: 'Only ADMIN can provision ADMIN accounts' });
+    }
+
     const existingUser = await User.findOne({ email: email.toLowerCase() });
     if (existingUser) {
       return res.status(400).json({ success: false, message: 'User with this email already exists' });
@@ -96,7 +111,7 @@ const createUser = async (req, res, next) => {
     const user = await User.create({
       email: email.toLowerCase(),
       password,
-      role: role || 'EMPLOYEE',
+      role: assignedRole,
       status: 'ACTIVE',
       employee: employee ? employee._id : null,
     });
@@ -247,7 +262,21 @@ const assignUserRole = async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'User account not found' });
     }
 
-    if (role) user.role = role;
+    if (user.role === 'ADMIN' && req.user?.role !== 'ADMIN') {
+      return res.status(403).json({ success: false, message: 'Only ADMIN can modify an ADMIN account' });
+    }
+    if (role !== undefined) {
+      if (!ALLOWED_ROLES.includes(role)) {
+        return res.status(400).json({ success: false, message: 'Invalid role specified' });
+      }
+      if (role === 'ADMIN' && req.user?.role !== 'ADMIN') {
+        return res.status(403).json({ success: false, message: 'Only ADMIN can assign ADMIN role' });
+      }
+      user.role = role;
+    }
+    if (status !== undefined && !ALLOWED_STATUSES.includes(status)) {
+      return res.status(400).json({ success: false, message: 'Invalid account status specified' });
+    }
     user.status = status || 'ACTIVE';
 
     if (employeeId !== undefined) {
@@ -290,6 +319,9 @@ const deleteUser = async (req, res, next) => {
     // Prevent user from deleting their own active account
     if (user._id.toString() === req.user._id.toString()) {
       return res.status(400).json({ success: false, message: 'You cannot delete your own active account' });
+    }
+    if (user.role === 'ADMIN' && req.user?.role !== 'ADMIN') {
+      return res.status(403).json({ success: false, message: 'Only ADMIN can delete an ADMIN account' });
     }
 
     // Unlink employee document if attached

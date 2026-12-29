@@ -5,11 +5,6 @@ import { Receipt, Download, Eye, IndianRupee } from 'lucide-react';
 
 export default function Payslips() {
   const [payslips, setPayslips] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchPayslips();
-  }, []);
 
   const fetchPayslips = async () => {
     try {
@@ -19,10 +14,12 @@ export default function Payslips() {
       }
     } catch (err) {
       console.error(err);
-    } finally {
-      setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchPayslips();
+  }, []);
 
   const handleDownloadPDF = async (id, empId) => {
     try {

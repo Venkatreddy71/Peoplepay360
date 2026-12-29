@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect, useContext } from 'react';
+import React, { createContext, useState, useEffect, useContext, useCallback } from 'react';
 import API from '../services/api';
 
 const AuthContext = createContext();
@@ -10,6 +10,13 @@ export const AuthProvider = ({ children }) => {
   });
   const [token, setToken] = useState(() => localStorage.getItem('peoplepay_token') || null);
   const [loading, setLoading] = useState(true);
+
+  const logout = useCallback(() => {
+    setToken(null);
+    setUser(null);
+    localStorage.removeItem('peoplepay_token');
+    localStorage.removeItem('peoplepay_user');
+  }, []);
 
   useEffect(() => {
     const loadUser = async () => {
@@ -29,7 +36,7 @@ export const AuthProvider = ({ children }) => {
     };
 
     loadUser();
-  }, [token]);
+  }, [token, logout]);
 
   const login = async (email, password) => {
     const res = await API.post('/auth/login', { email, password });
@@ -53,13 +60,6 @@ export const AuthProvider = ({ children }) => {
       localStorage.setItem('peoplepay_user', JSON.stringify(userData));
       return userData;
     }
-  };
-
-  const logout = () => {
-    setToken(null);
-    setUser(null);
-    localStorage.removeItem('peoplepay_token');
-    localStorage.removeItem('peoplepay_user');
   };
 
   return (

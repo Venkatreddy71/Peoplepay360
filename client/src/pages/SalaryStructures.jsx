@@ -7,7 +7,6 @@ export default function SalaryStructures() {
   const { addToast } = useToast();
   const [structures, setStructures] = useState([]);
   const [rules, setRules] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
 
   const [formData, setFormData] = useState({
@@ -17,10 +16,6 @@ export default function SalaryStructures() {
     selectedRules: [],
   });
 
-  useEffect(() => {
-    fetchData();
-  }, []);
-
   const fetchData = async () => {
     try {
       const structRes = await API.get('/payroll/structures');
@@ -29,10 +24,12 @@ export default function SalaryStructures() {
       if (ruleRes.data.success) setRules(ruleRes.data.rules);
     } catch (err) {
       console.error(err);
-    } finally {
-      setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
 
   const handleToggleRule = (ruleId) => {
     setFormData((prev) => {

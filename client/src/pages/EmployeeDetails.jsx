@@ -28,11 +28,7 @@ export default function EmployeeDetails() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('work_info');
 
-  useEffect(() => {
-    fetchHubData();
-  }, [id]);
-
-  const fetchHubData = async () => {
+  const fetchHubData = React.useCallback(async () => {
     setLoading(true);
     try {
       const res = await API.get(`/employees/${id}`);
@@ -44,7 +40,11 @@ export default function EmployeeDetails() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [id]);
+
+  useEffect(() => {
+    fetchHubData();
+  }, [fetchHubData]);
 
   if (loading) {
     return (
