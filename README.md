@@ -16,7 +16,7 @@
 
 <br/>
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=24&pause=1000&color=667EEA&center=true&vCenter=true&multiline=true&repeat=true&width=800&height=100&lines=%F0%9F%9A%80+Enterprise-Grade+HR+%26+Payroll+System;%F0%9F%94%90+Statutory+Compliance+%7C+RBAC+%7C+Audit+Logging;%F0%9F%92%BC+Built+with+MERN+Stack+%2B+JWT+Authentication" alt="Typing SVG" />
+<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=24&pause=1000&color=667EEA&center=true&vCenter=true&multiline=true&repeat=true&width=800&height=100&lines=%F0%9F%9A%80+MERN+HR+%26+Payroll+Management+System;%F0%9F%94%90+RBAC+%7C+Contract+Locking+%7C+RPN+Formula+Engine;%F0%9F%92%BC+React+18+%2B+Node.js+%2B+MongoDB+%2B+PDFKit" alt="Typing SVG" />
 
 
 
@@ -67,9 +67,11 @@
 
 ## <img src="https://img.shields.io/badge/-Executive%20Summary-667eea?style=for-the-badge" /> 📖
 
-Building **PeoplePay360** was not just about assembling an HR and payroll CRUD app — it was about designing an **enterprise-grade, fault-tolerant, and statutorily compliant human capital management system**. 
+Building **PeoplePay360** was not just about assembling an HR and payroll CRUD app — it was about designing an **RBAC-enforced, contract-validated, and rule-driven human capital management system**. 
 
-As a Lead Architect, my primary objective was to transform a standard hackathon brief into an operational system capable of handling complex organizational hierarchies, strict statutory calculations (PF & Gratuity), precise attendance tracking, and multi-tenant Role-Based Access Control (RBAC).
+As a Lead Architect, my primary objective was to transform a hackathon brief into a modular system handling organizational hierarchies, configurable payroll rules (such as demo EPF & Gratuity templates and safe RPN formulas), attendance state tracking, and multi-role RBAC.
+
+> **Implemented vs. Simulated Scope:** Authentication (`JWT_SECRET` fail-closed + `bcryptjs`), RBAC middleware, contract overlap validation, Shunting-yard RPN salary evaluation, attendance state checks, leave balance deductions, and PDFKit payslip generation are fully implemented and verified against MongoDB (`7/7` tests). Sample `seedService.js` records (50 synthetic employees, demo EPF 12% / Gratuity 4.81% templates), `EmailOutbox` payslip `DISPATCHED` log records (actual SMTP dispatch is wired only to HR credential provisioning, with console redaction when unset), and database-only `PAID` statuses are simulated demo workflows with no real banking rail integration.
 
 <br/>
 
